@@ -5,27 +5,9 @@
   
   const sections = [
     {
-      title: 'Getting Started',
+      title: 'Documentation',
       items: [
         { title: 'Introduction', href: '/docs/introduction' },
-        { title: 'Getting Started', href: '/docs/getting-started' }
-      ]
-    },
-    {
-      title: 'Core Concepts',
-      items: [
-        { title: 'Architecture', href: '/docs/architecture' }
-      ]
-    },
-    {
-      title: 'API Reference',
-      items: [
-        { title: 'API Overview', href: '/docs/api/overview' }
-      ]
-    },
-    {
-      title: 'Help',
-      items: [
         { title: 'FAQ', href: '/docs/faq' }
       ]
     }
@@ -138,8 +120,6 @@
     border-radius: var(--nxp-radius-lg);
     box-shadow: var(--nxp-shadow-lg);
     z-index: 50;
-    max-height: 70vh;
-    overflow-y: auto;
     animation: slideDown 0.3s ease;
   }
 
@@ -156,11 +136,6 @@
 
   .dropdown-section {
     padding: 1rem 0;
-    border-bottom: 1px solid var(--nxp-border-light);
-  }
-
-  .dropdown-section:last-child {
-    border-bottom: none;
   }
 
   .section-title {
@@ -206,10 +181,6 @@
   @media (max-width: 768px) {
     .docs-content {
       padding: 2rem 1.5rem;
-    }
-
-    .dropdown-content {
-      max-height: 60vh;
     }
   }
 </style>

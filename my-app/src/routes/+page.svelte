@@ -126,17 +126,7 @@
         </p>
 
         <div class="features">
-          <div class="feature-item">
-            <div class="feature-icon orange">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="feature-content">
-              <h3>Cloud-Based Security</h3>
-              <p>Enterprise-grade encryption and authentication for secure credential management</p>
-            </div>
-          </div>
+        
 
           <div class="feature-item">
             <div class="feature-icon green">
@@ -177,7 +167,7 @@
         </div>
 
         <div class="info-footer">
-          <p>© 2024 NXP Semiconductors. All rights reserved.</p>
+          <p>© 2025 NXP Semiconductors. All rights reserved.</p>
         </div>
       </div>
     </div>

@@ -108,7 +108,7 @@
     </button>
   </div>
 
-  <div class="tabs">
+  <!-- <div class="tabs">
     <button 
       class="tab" 
       class:active={activeTab === 'users'}
@@ -150,7 +150,7 @@
       </svg>
       API Keys
     </button>
-  </div>
+  </div> -->
 
   {#if activeTab === 'users'}
     <div class="content-section">

@@ -2,6 +2,7 @@
   import { page } from '$app/stores';
   import { sidebarOpen, closeSidebar, sidebarCollapsed, toggleCollapse } from '$lib/stores/sidebar';
   import { logout } from '$lib/stores/auth';
+  import { currentUser } from '$lib/stores/user';
   import { goto } from '$app/navigation';
   import { onMount } from 'svelte';
 
@@ -64,6 +65,13 @@
       closeSidebar();
     }
   }
+
+  function goToAdminPanel(): void {
+    goto('/admin-panel');
+    if (isMobile) {
+      closeSidebar();
+    }
+  }
 </script>
 
 <!-- Mobile overlay -->
@@ -71,11 +79,11 @@
   <div class="sidebar-overlay" on:click={closeSidebar} on:keydown={(e) => e.key === 'Escape' && closeSidebar()} role="button" tabindex="0"></div>
 {/if}
 
-  <!-- Sidebar -->
+<!-- Sidebar -->
 <aside class="app-sidebar" class:open={$sidebarOpen} class:collapsed={!isMobile && $sidebarCollapsed}>
   <div class="sidebar-header">
     <div class="sidebar-brand" class:hidden={!isMobile && $sidebarCollapsed}>
-      <img src="/nxpLogo.jpg" alt="NXP" class="brand-logo" />
+      <img src="/updatedMifare.png" alt="NXP" class="brand-logo" />
       <div class="brand-text">
         <span class="brand-name">MIFARE 2GO</span>
         <span class="brand-subtitle">Documentation</span>
@@ -114,23 +122,44 @@
     {/each}
   </nav>
 
-  <div class="sidebar-footer">
+  <!-- Replace the sidebar-footer section with this -->
+<div class="sidebar-footer">
+  <div class="footer-actions" class:collapsed-footer={!isMobile && $sidebarCollapsed}>
+    <!-- Logout Button (Left side) -->
     <button 
-      class="nav-item logout-btn" 
+      class="footer-item logout-item" 
       class:collapsed-item={!isMobile && $sidebarCollapsed}
       on:click={handleLogout} 
       title="Logout"
     >
-      <span class="nav-icon">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-width="2" stroke-linecap="round"/>
-        </svg>
-      </span>
-      <span class="nav-label" class:hide-on-desktop={!isMobile && $sidebarCollapsed}>
-        Logout
-      </span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <span class="logout-label" class:hide-on-desktop={!isMobile && $sidebarCollapsed}>Logout</span>
+    </button>
+
+    <!-- Separator (only visible on desktop when not collapsed) -->
+    {#if !isMobile && !$sidebarCollapsed}
+      <div class="footer-separator"></div>
+    {/if}
+
+    <!-- Profile Button (Right side) -->
+    <button 
+      class="footer-item profile-item" 
+      class:collapsed-item={!isMobile && $sidebarCollapsed}
+      on:click={goToAdminPanel} 
+      title="Profile"
+    >
+      <div class="profile-avatar-small">
+        {#if $currentUser.avatar}
+          <img src={$currentUser.avatar} alt={$currentUser.name} />
+        {:else}
+          <div class="avatar-initials-small">{$currentUser.initials}</div>
+        {/if}
+      </div>
     </button>
   </div>
+</div>
 </aside>
 
 <style>
@@ -182,6 +211,15 @@
       justify-content: center !important;
       padding: 0.875rem 0 !important;
     }
+
+    .collapsed-footer {
+      flex-direction: column !important;
+      gap: 0.75rem !important;
+    }
+
+    .collapsed-footer .footer-item {
+      justify-content: center;
+    }
   }
 
   .sidebar-header {
@@ -210,7 +248,7 @@
     width: 48px;
     height: 48px;
     flex-shrink: 0;
-    filter: brightness(0) invert(1);
+    object-fit: contain;
   }
 
   .brand-text {
@@ -368,17 +406,80 @@
   }
 
   .sidebar-footer {
-    padding: 1rem 0;
+    padding: 1.25rem 1.5rem;
     border-top: 1px solid rgba(255, 255, 255, 0.15);
   }
 
-  .logout-btn {
-    font-family: 'Nunito Sans', sans-serif;
+  .footer-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
   }
 
-  .logout-btn:hover {
-    background: rgba(239, 83, 80, 0.2);
-    border-left-color: var(--nxp-error);
+  .footer-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    color: rgba(255, 255, 255, 0.85);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 0;
+  }
+
+  .footer-item:hover {
+    color: white;
+    transform: scale(1.1);
+  }
+
+  .profile-item {
+    flex-shrink: 0;
+  }
+
+  .logout-item {
+    flex-shrink: 0;
+  }
+
+  .logout-item:hover {
+    color: var(--nxp-error);
+  }
+
+  .profile-avatar-small {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FF6600 0%, #E55A00 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+  }
+
+  .profile-item:hover .profile-avatar-small {
+    box-shadow: 0 0 0 3px rgba(255, 102, 0, 0.3);
+  }
+
+  .profile-avatar-small img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .avatar-initials-small {
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: white;
+  }
+
+  .footer-separator {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
   }
 
   /* Mobile specific styles */
@@ -424,6 +525,15 @@
 
     .collapse-toggle {
       display: none;
+    }
+
+    .footer-actions {
+      justify-content: center;
+      gap: 2rem;
+    }
+
+    .footer-separator {
+      display: block;
     }
   }
 

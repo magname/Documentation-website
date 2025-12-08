@@ -40,7 +40,7 @@
       </svg>
       Privacy Policy
     </button>
-    <button 
+    <!-- <button 
       class="tab" 
       class:active={activeTab === 'documents'}
       on:click={() => activeTab = 'documents'}
@@ -71,7 +71,7 @@
         <path d="M12 6v6l4 2" stroke-width="2" stroke-linecap="round"/>
       </svg>
       Services
-    </button>
+    </button> -->
   </div>
 
   <div class="content-container">
@@ -839,4 +839,9 @@
       grid-template-columns: 1fr;
     }
   }
+
+  
 </style>
+
+<!-- Add these responsive styles at the end of the <style> section -->
+

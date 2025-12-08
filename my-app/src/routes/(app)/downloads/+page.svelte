@@ -153,22 +153,6 @@
     </div>
   </div>
 
-  <div class="tabs">
-    <button class="tab active">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2"/>
-        <path d="M14 2v6h6" stroke-width="2"/>
-      </svg>
-      MIFARE 2GO - Managed
-    </button>
-    <button class="tab">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor">
-        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" stroke-width="2" stroke-linecap="round"/>
-      </svg>
-      Firmware Signing
-    </button>
-  </div>
-
   <div class="downloads-container">
     <div class="table-wrapper">
       <table class="downloads-table">
