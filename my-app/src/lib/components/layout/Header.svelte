@@ -1,15 +1,24 @@
-<script>
+<script lang="ts">
   import { page } from '$app/stores';
-  import { theme, toggleTheme } from '$lib/stores/theme';
+  import { theme } from '$lib/stores/theme';
   import { toggleSidebar } from '$lib/stores/sidebar';
   // import Button from '$lib/components/ui/Button.svelte';
 
-  const navLinks = [
+  interface NavLink {
+    label: string;
+    href: string;
+  }
+
+  const navLinks: NavLink[] = [
     { label: 'Docs', href: '/docs/introduction' },
     { label: 'Guides', href: '/docs/getting-started' },
     { label: 'API', href: '/docs/api/overview' },
     { label: 'About', href: '/#about' }
   ];
+
+  function toggleTheme(): void {
+    theme.update((t: string) => t === 'light' ? 'dark' : 'light');
+  }
 
   $: currentPath = $page.url.pathname;
 </script>
@@ -37,13 +46,14 @@
 
       <!-- Desktop Navigation -->
       <nav class="nxp-header__nav">
-        {#each navLinks as link}
+        {#each navLinks as link (link.href)}
+          {@const currentLink = link as NavLink}
           <a
-            href={link.href}
+            href={currentLink.href}
             class="nxp-header__nav-link"
-            class:active={currentPath.startsWith(link.href)}
+            class:active={currentPath.startsWith(currentLink.href)}
           >
-            {link.label}
+            {currentLink.label}
           </a>
         {/each}
       </nav>

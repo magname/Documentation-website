@@ -49,7 +49,7 @@
         {#each items as item (item.id)}
           <li class="nxp-toc__item" data-level={item.level}>
             <a
-              href={"#" + item.id}
+              href={`#${item.id}`}
               class="nxp-toc__link"
               class:active={activeId === item.id}
               on:click|preventDefault={() => handleClick(item.id)}

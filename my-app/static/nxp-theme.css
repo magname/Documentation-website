@@ -1,12 +1,32 @@
 /**
- * NXP Official Theme CSS
- * Based on nxp.com design system
+ * NXP MIFARE 2GO Theme
+ * Official NXP brand colors and styling
  */
 
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;600;700;800&display=swap');
 
 :root[data-theme='light'] {
-  /* Primary Brand Colors */
+  /* NXP Brand Colors */
+  --nxp-orange: #FF6600;
+  --nxp-orange-dark: #E55A00;
+  --nxp-orange-light: #FF8533;
+  --nxp-orange-bg: rgba(255, 102, 0, 0.08);
+  
+  --nxp-green: #00C853;
+  --nxp-green-dark: #00A843;
+  --nxp-green-light: #00E676;
+  --nxp-green-bg: rgba(0, 200, 83, 0.08);
+  
+  --nxp-blue: #0066A1;
+  --nxp-blue-dark: #004D7A;
+  --nxp-blue-light: #0080C8;
+  --nxp-blue-bg: rgba(0, 102, 161, 0.08);
+  
+  --nxp-teal: #00B8D4;
+  --nxp-teal-dark: #0097A7;
+  --nxp-teal-light: #00D4E8;
+  
+  /* Primary Colors - Orange as primary */
   --nxp-primary: #FF6600;
   --nxp-primary-hover: #E55A00;
   --nxp-primary-bg: rgba(255, 102, 0, 0.08);
@@ -18,117 +38,149 @@
   --nxp-secondary-dark: #CCCCCC;
   
   /* Accent Colors */
-  --nxp-accent: #FF6600;
-  --nxp-accent-blue: #0099CC;
-  --nxp-accent-green: #00A651;
-  --nxp-accent-teal: #00C7B1;
+  --nxp-accent: #00C853;
+  --nxp-accent-hover: #00A843;
   
   /* Text Colors */
-  --nxp-text: #333333;
-  --nxp-text-secondary: #666666;
-  --nxp-text-light: #999999;
-  --nxp-heading: #000000;
+  --nxp-text: #2C3E50;
+  --nxp-text-secondary: #5A6C7D;
+  --nxp-text-light: #8B95A3;
+  --nxp-heading: #1A252F;
   
   /* Background Colors */
   --nxp-bg: #FFFFFF;
-  --nxp-bg-alt: #F8F8F8;
-  --nxp-section-bg: #F5F5F5;
+  --nxp-bg-alt: #FAFBFC;
+  --nxp-section-bg: #F8F9FA;
   --nxp-card-bg: #FFFFFF;
-  --nxp-sidebar-bg: #FFFFFF;
+  --nxp-sidebar-bg: linear-gradient(180deg, #0066A1 0%, #004D7A 100%);
   --nxp-header-bg: #FFFFFF;
   --nxp-footer-bg: #F5F5F5;
   --nxp-hover-bg: rgba(0, 0, 0, 0.03);
   --nxp-ghost-hover: rgba(0, 0, 0, 0.05);
-  --nxp-hero-bg: #000000;
+  
+  /* Gradient Backgrounds */
+  --nxp-gradient-primary: linear-gradient(135deg, #FF6600 0%, #E55A00 100%);
+  --nxp-gradient-blue: linear-gradient(135deg, #0066A1 0%, #004D7A 100%);
+  --nxp-gradient-green: linear-gradient(135deg, #00C853 0%, #00A843 100%);
+  --nxp-gradient-hero: linear-gradient(135deg, #0066A1 0%, #004D7A 50%, #003D5C 100%);
+  --nxp-gradient-card: linear-gradient(180deg, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.4) 100%);
   
   /* Border Colors */
-  --nxp-border: #E0E0E0;
-  --nxp-border-light: #F0F0F0;
+  --nxp-border: #E0E4E8;
+  --nxp-border-light: #F0F2F5;
+  --nxp-border-accent: #FF6600;
   
   /* Status Colors */
-  --nxp-success: #00A651;
-  --nxp-success-bg: #E6F7ED;
-  --nxp-success-text: #006633;
+  --nxp-success: #00C853;
+  --nxp-success-bg: #E8F5E9;
+  --nxp-success-text: #2E7D32;
   
-  --nxp-warning: #FFA500;
-  --nxp-warning-bg: #FFF4E6;
-  --nxp-warning-text: #8B5A00;
+  --nxp-warning: #FFA726;
+  --nxp-warning-bg: #FFF3E0;
+  --nxp-warning-text: #E65100;
   
-  --nxp-error: #DC3545;
-  --nxp-error-bg: #FDECEA;
-  --nxp-error-text: #A71D2A;
+  --nxp-error: #EF5350;
+  --nxp-error-bg: #FFEBEE;
+  --nxp-error-text: #C62828;
   
-  --nxp-info: #0099CC;
-  --nxp-info-bg: #E6F5FA;
-  --nxp-info-text: #005580;
+  --nxp-info: #29B6F6;
+  --nxp-info-bg: #E1F5FE;
+  --nxp-info-text: #01579B;
   
   /* Code Colors */
-  --nxp-code-bg: #F5F5F5;
+  --nxp-code-bg: #F5F7FA;
   --nxp-pre-bg: #1E1E1E;
   
   /* Form Colors */
   --nxp-input-bg: #FFFFFF;
-  --nxp-input-border: #CCCCCC;
+  --nxp-input-border: #D1D5DB;
   --nxp-input-focus: #FF6600;
   
   /* Tags */
-  --nxp-tag-bg: #F0F0F0;
-  --nxp-tag-text: #333333;
+  --nxp-tag-bg: #F0F2F5;
+  --nxp-tag-text: #2C3E50;
   
   /* Table */
-  --nxp-table-header-bg: #F8F8F8;
+  --nxp-table-header-bg: #F8F9FA;
   
   /* Shadows */
-  --nxp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
-  --nxp-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.07);
-  --nxp-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --nxp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+  --nxp-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --nxp-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.12);
+  --nxp-shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.15);
   
   /* Border Radius */
-  --nxp-radius-sm: 4px;
-  --nxp-radius-md: 8px;
-  --nxp-radius-lg: 12px;
+  --nxp-radius-sm: 6px;
+  --nxp-radius-md: 10px;
+  --nxp-radius-lg: 16px;
+  --nxp-radius-xl: 24px;
   --nxp-radius-full: 9999px;
 }
 
 :root[data-theme='dark'] {
-  /* Primary Brand Colors */
-  --nxp-primary: #FF7F33;
-  --nxp-primary-hover: #FF9955;
-  --nxp-primary-bg: rgba(255, 127, 51, 0.15);
-  --nxp-primary-light: #FFA366;
+  /* NXP Brand Colors - Dark Mode */
+  --nxp-orange: #FF8533;
+  --nxp-orange-dark: #FF6600;
+  --nxp-orange-light: #FFA366;
+  --nxp-orange-bg: rgba(255, 133, 51, 0.15);
+  
+  --nxp-green: #00E676;
+  --nxp-green-dark: #00C853;
+  --nxp-green-light: #69F0AE;
+  --nxp-green-bg: rgba(0, 230, 118, 0.15);
+  
+  --nxp-blue: #0080C8;
+  --nxp-blue-dark: #0066A1;
+  --nxp-blue-light: #33A3D9;
+  --nxp-blue-bg: rgba(0, 128, 200, 0.15);
+  
+  --nxp-teal: #00D4E8;
+  --nxp-teal-dark: #00B8D4;
+  --nxp-teal-light: #33DDF0;
+  
+  /* Primary Colors */
+  --nxp-primary: #FF8533;
+  --nxp-primary-hover: #FFA366;
+  --nxp-primary-bg: rgba(255, 133, 51, 0.15);
+  --nxp-primary-light: #FFB380;
   
   /* Secondary Colors */
-  --nxp-secondary: #2A2A2A;
-  --nxp-secondary-hover: #3A3A3A;
-  --nxp-secondary-dark: #1A1A1A;
+  --nxp-secondary: #2A2F3A;
+  --nxp-secondary-hover: #363C4A;
+  --nxp-secondary-dark: #1E232D;
   
   /* Accent Colors */
-  --nxp-accent: #FF7F33;
-  --nxp-accent-blue: #33B5E5;
-  --nxp-accent-green: #4CAF50;
-  --nxp-accent-teal: #26C6DA;
+  --nxp-accent: #00E676;
+  --nxp-accent-hover: #69F0AE;
   
   /* Text Colors */
-  --nxp-text: #E0E0E0;
-  --nxp-text-secondary: #A0A0A0;
-  --nxp-text-light: #808080;
-  --nxp-heading: #FFFFFF;
+  --nxp-text: #E2E8F0;
+  --nxp-text-secondary: #A0AEC0;
+  --nxp-text-light: #718096;
+  --nxp-heading: #F7FAFC;
   
   /* Background Colors */
-  --nxp-bg: #1A1A1A;
-  --nxp-bg-alt: #222222;
-  --nxp-section-bg: #242424;
-  --nxp-card-bg: #242424;
-  --nxp-sidebar-bg: #1E1E1E;
-  --nxp-header-bg: #1E1E1E;
-  --nxp-footer-bg: #1E1E1E;
+  --nxp-bg: #1A1F2C;
+  --nxp-bg-alt: #20253A;
+  --nxp-section-bg: #252B3C;
+  --nxp-card-bg: #252B3C;
+  --nxp-sidebar-bg: linear-gradient(180deg, #1E3A5F 0%, #152B47 100%);
+  --nxp-header-bg: #1E232D;
+  --nxp-footer-bg: #1E232D;
   --nxp-hover-bg: rgba(255, 255, 255, 0.05);
   --nxp-ghost-hover: rgba(255, 255, 255, 0.08);
-  --nxp-hero-bg: #000000;
+  
+  /* Gradient Backgrounds */
+  --nxp-gradient-primary: linear-gradient(135deg, #FF8533 0%, #FF6600 100%);
+  --nxp-gradient-blue: linear-gradient(135deg, #0080C8 0%, #0066A1 100%);
+  --nxp-gradient-green: linear-gradient(135deg, #00E676 0%, #00C853 100%);
+  --nxp-gradient-hero: linear-gradient(135deg, #1E3A5F 0%, #152B47 50%, #0D1B2F 100%);
+  --nxp-gradient-card: linear-gradient(180deg, rgba(37, 43, 60, 0.8) 0%, rgba(37, 43, 60, 0.4) 100%);
   
   /* Border Colors */
-  --nxp-border: #333333;
-  --nxp-border-light: #2A2A2A;
+  --nxp-border: #34405A;
+  --nxp-border-light: #2A3548;
+  --nxp-border-accent: #FF8533;
   
   /* Status Colors */
   --nxp-success: #66BB6A;
@@ -148,31 +200,26 @@
   --nxp-info-text: #90CAF9;
   
   /* Code Colors */
-  --nxp-code-bg: #2A2A2A;
+  --nxp-code-bg: #2A2F3A;
   --nxp-pre-bg: #1E1E1E;
   
   /* Form Colors */
-  --nxp-input-bg: #2A2A2A;
-  --nxp-input-border: #444444;
-  --nxp-input-focus: #FF7F33;
+  --nxp-input-bg: #2A2F3A;
+  --nxp-input-border: #34405A;
+  --nxp-input-focus: #FF8533;
   
   /* Tags */
-  --nxp-tag-bg: #2A2A2A;
-  --nxp-tag-text: #E0E0E0;
+  --nxp-tag-bg: #2A2F3A;
+  --nxp-tag-text: #E2E8F0;
   
   /* Table */
-  --nxp-table-header-bg: #242424;
+  --nxp-table-header-bg: #252B3C;
   
   /* Shadows */
-  --nxp-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --nxp-shadow-md: 0 4px 6px rgba(0, 0, 0, 0.3);
-  --nxp-shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
-  
-  /* Border Radius */
-  --nxp-radius-sm: 4px;
-  --nxp-radius-md: 8px;
-  --nxp-radius-lg: 12px;
-  --nxp-radius-full: 9999px;
+  --nxp-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+  --nxp-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+  --nxp-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --nxp-shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.6);
 }
 
 /* Global Typography */
@@ -239,21 +286,21 @@ a:hover {
   color: var(--nxp-primary-hover);
 }
 
-/* Buttons - NXP Style */
+/* Buttons */
 button, .button {
   font-family: 'Nunito Sans', sans-serif;
   font-weight: 600;
   border-radius: var(--nxp-radius-full);
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   border: none;
   outline: none;
 }
 
-/* Scrollbar Styling - NXP Theme */
+/* Scrollbar Styling */
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 12px;
+  height: 12px;
 }
 
 ::-webkit-scrollbar-track {
@@ -262,7 +309,7 @@ button, .button {
 
 ::-webkit-scrollbar-thumb {
   background: var(--nxp-border);
-  border-radius: 5px;
+  border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
@@ -271,8 +318,9 @@ button, .button {
 
 /* Focus Styles */
 :focus-visible {
-  outline: 2px solid var(--nxp-primary);
+  outline: 3px solid var(--nxp-primary);
   outline-offset: 3px;
+  border-radius: var(--nxp-radius-sm);
 }
 
 /* Selection */
@@ -283,9 +331,9 @@ button, .button {
 
 /* Smooth transitions */
 * {
-  transition-property: background-color, border-color, color, fill, stroke;
+  transition-property: background-color, border-color, color, fill, stroke, opacity, transform;
   transition-duration: 0.2s;
-  transition-timing-function: ease-in-out;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Utility Classes */
@@ -295,18 +343,31 @@ button, .button {
   padding: 0 1.5rem;
 }
 
-.nxp-text-primary {
-  color: var(--nxp-primary);
+.nxp-gradient-orange {
+  background: var(--nxp-gradient-primary);
 }
 
-.nxp-text-secondary {
-  color: var(--nxp-text-secondary);
+.nxp-gradient-blue {
+  background: var(--nxp-gradient-blue);
 }
 
-.nxp-bg-primary {
-  background-color: var(--nxp-primary);
+.nxp-gradient-green {
+  background: var(--nxp-gradient-green);
 }
 
-.nxp-bg-secondary {
-  background-color: var(--nxp-section-bg);
+.nxp-text-gradient {
+  background: var(--nxp-gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.nxp-card-elevated {
+  box-shadow: var(--nxp-shadow-lg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nxp-card-elevated:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--nxp-shadow-xl);
 }

@@ -1,5 +1,5 @@
-<script>
-  export let type = 'info'; // info, warning, tip, error
+<script lang="ts">
+  export let type: 'info' | 'warning' | 'tip' | 'error' = 'info';
 </script>
 
 <div class="nxp-callout nxp-callout--{type}">

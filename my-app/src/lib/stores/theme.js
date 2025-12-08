@@ -1,18 +1,17 @@
 import { writable } from 'svelte/store';
 import { browser } from '$app/environment';
 
-// Initialize theme from localStorage or default to 'light'
-const storedTheme = browser ? localStorage.getItem('theme') : null;
-export const theme = writable(storedTheme || 'light');
+// Initialize from localStorage if available
+const initialTheme = browser
+  ? localStorage.getItem('theme') || 'light'
+  : 'light';
 
-// Subscribe to theme changes and update localStorage + document
+export const theme = writable(initialTheme);
+
+// Subscribe to changes and persist
 if (browser) {
-  theme.subscribe(value => {
+  theme.subscribe((value) => {
     localStorage.setItem('theme', value);
     document.documentElement.setAttribute('data-theme', value);
   });
-}
-
-export function toggleTheme() {
-  theme.update(current => current === 'light' ? 'dark' : 'light');
 }
